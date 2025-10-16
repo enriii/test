@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Athlete dashboard to track training plans, completion progress, and schedule lessons with coaches."
+    />
+    <title>Athlete Portal · Training Plans & Lessons</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="dashboard-shell">
+      <header class="dashboard-header">
+        <div class="header-left">
+          <div class="brand-badge" aria-hidden="true">PeakForm</div>
+          <div>
+            <p class="header-subtitle">Athlete Portal</p>
+            <h1>Training Plans &amp; Lesson Booking</h1>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="athlete-card">
+            <div class="athlete-avatar" aria-hidden="true">JM</div>
+            <div>
+              <p class="athlete-name">Jordan Miles</p>
+              <p class="athlete-meta">400m Sprinter · Coach Elena Ruiz</p>
+            </div>
+          </div>
+          <dl class="header-metrics">
+            <div>
+              <dt>Consistency</dt>
+              <dd id="metric-consistency">84%</dd>
+            </div>
+            <div>
+              <dt>Training streak</dt>
+              <dd id="metric-streak">12 days</dd>
+            </div>
+            <div>
+              <dt>Next session</dt>
+              <dd id="metric-next-lesson">—</dd>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <section class="panel panel--plans">
+          <div class="panel-header">
+            <h2>Assigned Plans</h2>
+            <p class="panel-subtitle">
+              Mark exercises as you complete them to keep your coach in sync in real-time.
+            </p>
+          </div>
+          <div id="plan-filters" class="plan-filters" aria-live="polite"></div>
+          <div id="plan-list" class="plan-list" role="list"></div>
+        </section>
+
+        <aside class="panel panel--insights">
+          <div class="panel-header">
+            <h2>Progress &amp; Insights</h2>
+          </div>
+          <div id="progress-summary" class="progress-summary" role="list"></div>
+          <div class="plan-progress-breakdown">
+            <h3>Plan progress</h3>
+            <div id="plan-progress-breakdown" class="mini-progress-list" role="list"></div>
+          </div>
+          <div class="upcoming-lessons">
+            <div class="upcoming-lessons__header">
+              <h3>Upcoming lessons</h3>
+              <button type="button" class="text-button" id="scroll-to-booking">
+                Schedule lesson
+              </button>
+            </div>
+            <ul id="upcoming-lessons-list" class="upcoming-lessons__list" aria-live="polite"></ul>
+          </div>
+          <div class="activity-feed">
+            <h3>Recent booking updates</h3>
+            <ul id="booking-activity-list" class="activity-feed__list" aria-live="polite"></ul>
+          </div>
+        </aside>
+      </main>
+
+      <section class="panel panel--booking" id="booking-section">
+        <div class="panel-header">
+          <h2>Schedule a lesson</h2>
+          <p class="panel-subtitle">
+            Choose a time that works best for you — your coach will be notified instantly.
+          </p>
+        </div>
+
+        <form id="booking-form" class="booking-form" aria-describedby="booking-status">
+          <div class="form-grid">
+            <label class="form-field">
+              <span>Plan</span>
+              <select id="booking-plan" name="plan" required></select>
+            </label>
+
+            <label class="form-field">
+              <span>Focus area</span>
+              <select id="booking-focus" name="focus" required>
+                <option value="technique">Technique tune-up</option>
+                <option value="mobility">Mobility &amp; recovery</option>
+                <option value="strategy">Race strategy</option>
+                <option value="conditioning">Conditioning</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Date</span>
+              <input id="booking-date" type="date" name="date" required />
+            </label>
+
+            <label class="form-field">
+              <span>Start time</span>
+              <input id="booking-time" type="time" name="time" required />
+            </label>
+
+            <fieldset class="form-field form-field--inline">
+              <legend>Format</legend>
+              <label>
+                <input type="radio" name="format" value="in-person" checked />
+                <span>In person</span>
+              </label>
+              <label>
+                <input type="radio" name="format" value="virtual" />
+                <span>Virtual</span>
+              </label>
+            </fieldset>
+
+            <label class="form-field form-field--full">
+              <span>Notes for your coach</span>
+              <textarea
+                id="booking-notes"
+                name="notes"
+                rows="3"
+                placeholder="Let your coach know what you&rsquo;d like to focus on…"
+              ></textarea>
+            </label>
+          </div>
+
+          <input type="hidden" id="booking-slot-id" name="slotId" />
+          <div class="form-actions">
+            <button type="submit" class="primary-button" id="submit-booking">
+              Send booking request
+            </button>
+            <p class="disclaimer">
+              You can reschedule or cancel up to 12 hours before start time without penalty.
+            </p>
+          </div>
+
+          <div id="booking-status" class="booking-status" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="available-slots">
+          <div class="available-slots__header">
+            <h3>Coach availability</h3>
+            <span id="available-slot-count"></span>
+          </div>
+          <div id="slot-list" class="slot-list" role="list"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
